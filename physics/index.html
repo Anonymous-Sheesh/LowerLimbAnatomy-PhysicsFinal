@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Physics final exam notes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="author" content="Ibad Siddiqui">
+<meta name="description" content="Medical physics final exam notes for all exam questions, searchable, with a formula sheet. Made with love for Trakia University students by Ibad Siddiqui.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky search header, contents in a notebook margin on the left, page or formula sheet on the right */
+:root{
+  --paper:#F2F5FA; --surface:#FFFFFF; --ink:#18213A; --muted:#566079;
+  --rule:#D4DEEC; --margin:#DD6A6A; --pen:#1F56C3; --pen-soft:#E3ECFB;
+  --hl:#FFEE58; --done:#1E8A5A; --done-soft:#DDF3E8;
+  --shadow:0 1px 2px rgba(24,33,58,.08), 0 8px 24px rgba(24,33,58,.06);
+  --font:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#121725; --surface:#1A2133; --ink:#E6EAF5; --muted:#9AA4C2;
+    --rule:#29334F; --margin:#B65A5A; --pen:#8AB4FF; --pen-soft:#1F2D4D;
+    --hl:rgba(255,231,74,.32); --done:#5FD39C; --done-soft:#173A2C;
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#121725; --surface:#1A2133; --ink:#E6EAF5; --muted:#9AA4C2;
+  --rule:#29334F; --margin:#B65A5A; --pen:#8AB4FF; --pen-soft:#1F2D4D;
+  --hl:rgba(255,231,74,.32); --done:#5FD39C; --done-soft:#173A2C;
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25); color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 130px)}
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--font); font-size:1rem; line-height:1.45; -webkit-text-size-adjust:100%}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); z-index:30; background:var(--paper)}
+button{font:inherit; color:inherit}
+a{color:var(--pen)}
+:focus-visible{outline:3px solid var(--pen); outline-offset:2px; border-radius:6px}
+.wrap{max-width:1240px; margin:0 auto; padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px))}
+.mark{background:linear-gradient(100deg, transparent 0 2%, var(--hl) 4% 96%, transparent 98%); border-radius:.45em .2em .5em .25em; padding:0 .22em; margin:0 -.22em; -webkit-box-decoration-break:clone; box-decoration-break:clone}
+
+/* site nav, shared across sections */
+.site{border-bottom:1px solid var(--rule)}
+.site .wrap{display:flex; align-items:center; gap:14px; padding-block:8px; font-size:.9rem; flex-wrap:wrap}
+.site .home{color:var(--ink); text-decoration:none; font-weight:700; margin-right:auto}
+.site .home:hover{color:var(--pen)}
+.site nav{display:flex; gap:4px}
+.site nav a{color:var(--muted); text-decoration:none; padding:4px 10px; border-radius:999px}
+.site nav a:hover{color:var(--ink); background:var(--surface)}
+.site nav a[aria-current="page"]{color:var(--pen); background:var(--pen-soft); font-weight:700}
+
+header.top{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:var(--paper); border-bottom:1px solid var(--rule)}
+.bar{display:flex; gap:12px; align-items:center; padding-block:12px}
+.title{font-weight:700; font-size:1.05rem; white-space:nowrap}
+.title small{display:block; font-weight:400; color:var(--muted); font-size:.8rem}
+.search{position:relative; flex:1; min-width:0}
+.search input{width:100%; font:inherit; font-size:1.0625rem; color:var(--ink); background:var(--surface); border:2px solid var(--rule); border-radius:12px; padding:11px 14px 11px 42px; outline:none; -webkit-appearance:none; appearance:none}
+.search input:focus{border-color:var(--pen)}
+.search svg{position:absolute; left:13px; top:50%; transform:translateY(-50%); width:20px; height:20px; color:var(--muted); pointer-events:none}
+.btn{border:2px solid var(--rule); background:var(--surface); border-radius:12px; padding:10px 12px; cursor:pointer; white-space:nowrap; text-decoration:none; color:var(--ink)}
+.btn:hover{border-color:var(--pen)}
+.btn[aria-pressed="true"]{border-color:var(--pen); color:var(--pen); font-weight:700}
+.toc-toggle{display:none}
+
+.results{position:absolute; left:0; right:0; top:calc(100% + 6px); background:var(--surface); border:1px solid var(--rule); border-radius:14px; box-shadow:var(--shadow); max-height:min(70vh,560px); overflow-y:auto; padding:6px; display:none}
+.results.open{display:block}
+.res{display:flex; align-items:center; gap:10px; padding:8px 10px; border-radius:10px; cursor:pointer; border:0; background:none; width:100%; text-align:left}
+.res.active{background:var(--pen-soft)}
+.res .qn{flex:none; min-width:2.6em; text-align:center; font-weight:700; color:var(--pen); font-variant-numeric:tabular-nums}
+.res .body{flex:1; min-width:0}
+.res .nm{display:block; font-weight:700}
+.res .meta{display:block; color:var(--muted); font-size:.85rem}
+.res .pg{flex:none; color:var(--muted); font-size:.85rem; font-variant-numeric:tabular-nums}
+.res .f{font-size:.9rem}
+.notice{padding:12px}
+.notice p{margin:0 0 4px}
+.notice .sub{color:var(--muted); font-size:.9rem}
+
+main.wrap{display:grid; grid-template-columns:310px minmax(0,1fr); gap:28px; align-items:start; padding-block:18px 40px}
+
+nav.toc{position:sticky; top:calc(env(safe-area-inset-top,0px) + 82px); max-height:calc(100vh - 100px - env(safe-area-inset-top,0px)); overflow-y:auto; border-left:2px solid var(--margin); padding:2px 4px 12px 14px}
+.progress{display:flex; align-items:center; gap:10px; margin:0 0 14px; font-size:.9rem; color:var(--muted)}
+.progress .track{flex:1; height:8px; border-radius:99px; background:var(--rule); overflow:hidden}
+.progress .fill{height:100%; width:0; background:var(--done); border-radius:99px}
+.progress b{color:var(--ink); font-variant-numeric:tabular-nums}
+.toc h2{font-size:.95rem; margin:16px 0 4px; color:var(--pen)}
+.toc ul{list-style:none; margin:0; padding:0}
+.toc li{display:flex; align-items:center; gap:6px; border-bottom:1px solid var(--rule)}
+.toc li button.q{flex:1; display:flex; gap:8px; text-align:left; border:0; background:none; padding:6px 0; cursor:pointer; min-width:0}
+.toc .num{flex:none; width:1.9em; color:var(--muted); font-variant-numeric:tabular-nums}
+.toc .nm{flex:1; min-width:0}
+.toc .pp{flex:none; color:var(--muted); font-size:.85rem; font-variant-numeric:tabular-nums}
+.toc li button.q:hover .nm{color:var(--pen)}
+.toc li.done .num{color:var(--done)}
+.tick{flex:none; width:22px; height:22px; border-radius:6px; border:2px solid var(--rule); background:var(--surface); cursor:pointer; display:grid; place-items:center; padding:0}
+.tick svg{width:14px; height:14px; color:var(--done); visibility:hidden}
+li.done .tick{border-color:var(--done); background:var(--done-soft)}
+li.done .tick svg{visibility:visible}
+.toc .extra{margin-top:18px; display:flex; flex-direction:column; gap:8px}
+.toc .note{color:var(--muted); font-size:.85rem; margin:0}
+
+/* viewer */
+.viewer{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 120px); min-width:0}
+.qhead{display:flex; flex-wrap:wrap; align-items:flex-start; gap:12px 16px; margin-bottom:12px}
+.qbadge{flex:none; display:grid; place-items:center; width:3.4rem; height:3.4rem; border-radius:14px; background:var(--pen); color:var(--surface); font-size:1.5rem; font-weight:700; font-variant-numeric:tabular-nums}
+.qtext{flex:1 1 320px; min-width:0}
+.qtext .eyebrow{color:var(--muted); font-size:.9rem}
+.qtext h1{font-size:clamp(1.25rem,2.6vw,1.6rem); line-height:1.2; margin:2px 0 4px; text-wrap:balance}
+.qtext p{margin:0; color:var(--muted); font-size:.95rem; max-width:70ch}
+.qact{display:flex; gap:8px; flex-wrap:wrap}
+.qact .btn{padding:8px 12px; font-size:.95rem}
+.qact .btn.on{border-color:var(--done); color:var(--done); background:var(--done-soft); font-weight:700}
+
+.navrow{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+.chips{display:flex; flex-wrap:wrap; gap:6px; align-items:center}
+.chips .lbl{color:var(--muted); font-size:.9rem}
+.chip{border:1px solid var(--rule); background:var(--surface); border-radius:999px; min-width:2.4em; padding:3px 10px; font-size:.9rem; cursor:pointer; font-variant-numeric:tabular-nums}
+.chip:hover{border-color:var(--pen)}
+.chip.here{background:var(--hl); border-color:transparent; font-weight:700}
+.pnav{display:flex; gap:8px; align-items:center}
+.pnav .btn{padding:8px 14px}
+.pnav .btn:disabled{opacity:.4; cursor:default; border-color:var(--rule)}
+.pnum{color:var(--muted); font-size:.9rem; font-variant-numeric:tabular-nums; white-space:nowrap}
+.pnum b{color:var(--ink); font-size:1.15rem}
+.stage{background:var(--surface); border-radius:6px; box-shadow:var(--shadow); overflow:hidden; touch-action:pan-y pinch-zoom}
+.stage img{display:block; width:100%; height:auto; max-width:100%; aspect-ratio:1237/1600; background:#fff}
+.terms{margin-top:14px}
+.terms h3{font-size:.95rem; margin:0 0 8px; color:var(--muted); font-weight:400}
+.terms .chips{gap:6px}
+.term{border:1px dashed var(--rule); background:none; border-radius:999px; padding:3px 10px; font-size:.9rem; cursor:pointer}
+.term:hover{border-color:var(--pen); color:var(--pen)}
+.hint{color:var(--muted); font-size:.85rem; margin-top:10px}
+
+/* formula sheet */
+.fs h1{font-size:clamp(1.5rem,3vw,2rem); margin:0 0 4px}
+.fs > p{margin:0 0 16px; color:var(--muted); max-width:70ch}
+.fgroup{margin:0 0 22px}
+.fgroup h2{font-size:1rem; color:var(--pen); margin:0 0 6px}
+.frow{display:grid; grid-template-columns:minmax(0,13em) minmax(0,1fr) auto; gap:4px 16px; align-items:baseline; padding:10px 0; border-bottom:1px solid var(--rule)}
+.frow .fn{font-weight:700}
+.frow .fx{font-size:1.15rem; font-family:"Cambria Math","STIX Two Math","Times New Roman",serif; overflow-wrap:anywhere}
+.frow .fm{grid-column:2 / 3; color:var(--muted); font-size:.875rem}
+.frow .fp{grid-row:1; grid-column:3; white-space:nowrap}
+
+footer.credit{padding-block:8px 36px; text-align:center}
+footer.credit p{margin:0; padding-top:18px; border-top:1px solid var(--rule); font-size:1.05rem}
+footer.credit strong, .heart{color:var(--pen)}
+footer.credit .src{border-top:0; padding-top:6px; color:var(--muted); font-size:.85rem}
+
+@media (max-width: 880px){
+  main.wrap{grid-template-columns:1fr; gap:14px; padding-top:12px}
+  .toc-toggle{display:block}
+  nav.toc{display:none; position:static; max-height:none; overflow:visible}
+  nav.toc.open{display:block}
+  .title small{display:none}
+}
+@media (max-width: 560px){
+  .title{display:none}
+  .frow{grid-template-columns:minmax(0,1fr) auto}
+  .frow .fx, .frow .fm{grid-column:1 / 2}
+  .frow .fp{grid-column:2; grid-row:1}
+  .qbadge{width:2.8rem; height:2.8rem; font-size:1.2rem; border-radius:12px}
+  .qtext p{display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden}
+}
+@media (prefers-reduced-motion: no-preference){ .progress .fill{transition:width .3s ease} }
+</style>
+</head>
+<body>
+<div class="site"><div class="wrap">
+  <a class="home" href="../">Ibad Siddiqui’s notes</a>
+  <nav aria-label="Sections"><a href="../anatomy/">Anatomy</a><a href="./" aria-current="page">Physics</a></nav>
+</div></div>
+
+<header class="top"><div class="wrap bar">
+  <div class="title">Physics final exam<small>by Ibad Siddiqui</small></div>
+  <div class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+    <input id="q" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search a topic, formula or question number, e.g. Poiseuille, Q17" aria-label="Search the physics notes" aria-controls="results">
+    <div id="results" class="results" role="listbox" aria-label="Matches"></div>
+  </div>
+  <button class="btn toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="toc">Questions</button>
+</div></header>
+
+<main class="wrap">
+  <nav class="toc" id="toc" aria-label="Exam questions"></nav>
+  <section class="viewer" id="viewer" aria-live="polite"></section>
+</main>
+
+<footer class="credit wrap">
+  <p>Made with <span class="heart" aria-label="love">&#9829;</span> for Trakia University students by <strong>Ibad Siddiqui</strong></p>
+</footer>
+
+<script>
+const GROUPS = [["Heat and molecular physics", [1, 2, 3, 4]], ["Solids and liquids", [6, 7]], ["Circulation and breathing", [8, 9]], ["Sound and ultrasound", [10, 11, 12, 13, 14, 15]], ["Electricity in medicine", [16, 17, 18]], ["Light and optics", [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]], ["Radiation and nuclear medicine", [30, 31, 32, 33]]];
+const QS = [{"q": 1, "title": "Thermodynamics", "full": "Thermodynamics: temperature, thermodynamic systems, the zeroth law, thermometers and specific heat.", "pages": [2], "terms": [["Thermodynamic systems (isolated, closed, open)", 2, "isolated system", "closed system", "open system"], ["Intensive and extensive properties", 2, "intensive", "extensive"], ["Temperature and particle motion", 2, "vibration", "rotation", "translation"], ["Zeroth law of thermodynamics", 2, "zero law", "thermal equilibrium", "equilibrium state"], ["Types of thermometers", 2, "thermometer", "bimetallic", "calorimeter"], ["Kelvin conversion", 2, "kelvin", "celsius", "273.15"], ["Specific heat (Q = cmΔT)", 2, "specific heat", "heat capacity"]]}, {"q": 2, "title": "Mechanisms of heat exchange", "full": "Mechanisms of heat exchange: conduction, convection, radiation, vaporisation, metabolic rate and the body’s physiological responses.", "pages": [3], "terms": [["Conduction", 3, "thermal conductivity", "fourier"], ["Convection", 3], ["Radiation (heat)", 3, "thermal radiation"], ["Vaporisation, evaporation and boiling", 3, "evaporation", "boiling", "sweating"], ["Metabolic rate (M = Q + A)", 3, "metabolic rate", "metabolism"], ["Vasodilation and vasoconstriction", 3, "vasomotor", "vasodilation", "vasoconstriction"], ["Shivering", 3, "muscle contraction", "thermoregulation"]]}, {"q": 3, "title": "Molecular forces, polymers and liquid crystals", "full": "Potential energy and forces of interaction between the particles of the substance. Molecular structure of liquids and solids. Polymers and biopolymers. Liquid crystals.", "pages": [4], "terms": [["Potential energy", 4], ["Fundamental forces", 4, "gravity", "strong nuclear force", "weak nuclear force", "electromagnetic force"], ["Strong bonds (covalent, ionic, metallic)", 4, "covalent", "ionic", "metallic bond"], ["Weak bonds (hydrogen, dipole, London)", 4, "hydrogen bond", "dipole", "london dispersion", "van der waals"], ["Crystalline and amorphous solids", 4, "crystalline", "amorphous", "solid structure", "liquid structure"], ["Polymers", 4, "monomer", "synthetic polymer", "natural polymer"], ["Biopolymers", 4, "proteins", "nucleic acid", "dna", "rna"], ["Liquid crystals", 4, "liquid crystal thermometer"]]}, {"q": 4, "title": "Deformation of solids", "full": "Deformation of solid bodies. Types of deformation and deformation curve. Hooke's law for elastic deformation. Elastic, viscous and viscoelastic deformations of solids and biological tissues.", "pages": [5], "terms": [["Elastic, plastic deformation and fracture", 5, "elastic deformation", "plastic deformation", "fracture"], ["Stress–strain curve", 5, "stress strain", "yield point", "ultimate tensile strength", "deformation curve"], ["Hooke’s law (F = kx)", 5, "hooke", "hookes law", "spring constant"], ["Elastic, viscous and viscoelastic tissues", 5, "viscoelastic", "viscous", "tendon", "cartilage"]]}, {"q": 6, "title": "Liquids, surface tension, embolism", "full": "Structure of liquids. Liquid’s parameters. Surface tension. Wetting. Laplace pressure. Embolism.", "pages": [6], "terms": [["Parameters of a liquid", 6, "viscosity", "density", "flow rate"], ["Surface tension", 6], ["Wetting, cohesion and adhesion", 6, "wetting", "cohesion", "adhesion"], ["Laplace pressure (ΔP = 2γ/r)", 6, "laplace", "lapase"], ["Embolism and gas embolism", 6, "embolism", "gas embolism", "air bubble"]]}, {"q": 7, "title": "Rheology, Bernoulli, Poiseuille", "full": "Rheology. Basic concepts describing the motion of the fluid in tubes. Continuity equation. Bernoulli’s principle. Viscosity. Poiseuille's law and hydraulic resistance. Transition from laminar to turbulent motion.", "pages": [7, 8], "terms": [["Rheology", 7], ["Continuity equation (S₁v₁ = S₂v₂)", 7, "continuity"], ["Bernoulli’s principle", 7, "bernoulli"], ["Viscosity (Newton’s law)", 7, "viscosity"], ["Hydraulic resistance", 7, "resistance to flow"], ["Laminar and turbulent flow", 7, "laminar", "turbulent", "turbulence", "heart murmur"], ["Poiseuille’s law", 8, "poiseuille", "poiseuilles law"], ["Reynolds number", 8, "reynolds", "re number"]]}, {"q": 8, "title": "Blood pressure", "full": "Blood pressure. Blood pressure in different blood vessels. Transmural pressure and compliance. Pulse wave. Mean arterial pressure and systemic vascular resistance. Measurement of arterial blood pressure.", "pages": [9, 10], "terms": [["Systolic and diastolic pressure", 9, "systolic", "diastolic", "120/80"], ["Role of blood vessels", 9, "capillary", "arteriole", "artery", "vein"], ["Transmural pressure", 9, "transmural"], ["Compliance (ΔV/ΔP)", 9, "compliance"], ["Pulse wave", 9, "pulse"], ["Mean arterial pressure", 9, "map", "mean arterial pressure"], ["Systemic vascular resistance", 9, "svr", "vascular resistance"], ["Measuring blood pressure", 9, "sphygmomanometer", "bp cuff"], ["Pulse wave velocity", 10, "pwv", "moens korteweg"], ["Young’s modulus", 10, "youngs modulus", "elastic modulus"], ["Cardiac output and stroke volume", 10, "cardiac output", "stroke volume", "heart rate"], ["Korotkoff method", 10, "korotkov", "korotkoff", "palpation", "auscultatory method"], ["Hypertension and hypotension", 10, "hypertension", "hypotension"]]}, {"q": 9, "title": "Breathing mechanics and surfactant", "full": "Physical mechanism of pulmonary respiration. Elastic and viscous energy losses at breathing. Role of surface pressure and surfactants in the volume stability of lung alveoli.", "pages": [11, 12], "terms": [["Inhalation and exhalation", 11, "inspiration", "expiration", "breathing"], ["Pleural, alveolar and transpulmonary pressure", 11, "pleural pressure", "alveolar pressure", "transpulmonary"], ["Lung compliance", 11], ["Elastic and viscous energy losses", 11, "energy loss"], ["Surface tension in alveoli (Laplace)", 11, "alveoli", "alveolar collapse"], ["Surfactant", 11, "surfactants"], ["Lung volumes", 12, "tidal volume", "residual volume", "expiratory reserve", "inspiratory reserve", "inspiratory capacity", "total lung capacity", "vital capacity", "forced vital capacity", "fvc"], ["Airway resistance (Poiseuille)", 12], ["Pressure chamber", 12, "hyperbaric"], ["Thoracocentesis", 12, "thoracentesis"]]}, {"q": 10, "title": "Mechanical waves and sound", "full": "Mechanical waves and sound. Physical parameters of sound: frequency, intensity, velocity of propagation, sound pressure. Sound resistance. Reflection, refraction and absorption of sound. Extracorporeal lithotripsy.", "pages": [13, 14], "terms": [["Mechanical and longitudinal waves", 13, "mechanical wave", "longitudinal wave", "transverse wave"], ["Frequency, infrasound, audible sound, ultrasound", 13, "frequency", "hertz", "20 hz", "20000 hz"], ["Sound intensity", 13, "intensity", "w/m2"], ["Speed of sound", 13, "velocity of propagation", "speed of sound"], ["Sound pressure", 13, "pascal"], ["Acoustic impedance (Z = ρv)", 13, "sound resistance", "acoustic impedance"], ["Reflection, refraction, absorption of sound", 14, "reflection", "refraction", "absorption", "echo"], ["Extracorporeal lithotripsy", 14, "lithotripsy", "eswl", "kidney stones"], ["Oscillations, amplitude, period", 14, "oscillation", "harmonic", "amplitude", "period"], ["Sound in the human body", 14]]}, {"q": 11, "title": "Pitch, loudness, Weber–Fechner", "full": "Psycho-physical characteristics of sound: pitch, loudness and timbre. Threshold of audibility and level of intensity. Law of Weber-Fechner. Audiometry. Methods of sound insulation.", "pages": [15, 16], "terms": [["Pitch", 15], ["Loudness and decibels", 15, "loudness", "decibel", "db"], ["Timbre", 15, "timbre", "harmonics"], ["Threshold of audibility", 15, "audibility", "0 db", "threshold of hearing", "pain threshold"], ["Sound intensity level (L = 10 log I/I₀)", 15, "intensity level"], ["Weber–Fechner law", 15, "weber", "fechner", "weber fechner"], ["Audiometry", 15, "pure tone", "speech audiometry"], ["Sound insulation", 15, "insulation", "soundproofing"], ["Binaural effect", 16, "binaural"], ["Spatial resolution of hearing", 16]]}, {"q": 12, "title": "Hearing, hearing aids, cochlear implants", "full": "Physical mechanisms underlying the hearing apparatus in humans. Determining the location of the sound source. Auditory prosthesis and implant.", "pages": [17], "terms": [["Outer, middle and inner ear", 17, "outer ear", "middle ear", "inner ear", "ossicles", "cochlea", "organ of corti"], ["Locating a sound source", 17, "sound location"], ["Hearing aids", 17, "hearing aid"], ["Cochlear implants", 17, "cochlear implant", "auditory prosthesis"]]}, {"q": 13, "title": "Sound diagnostics", "full": "Sound diagnostics methods: percussion, auscultation, phonocardiography, audiometry.", "pages": [18], "terms": [["Percussion", 18, "dull", "tympanic", "hollow"], ["Auscultation", 18, "stethoscope"], ["Phonocardiography", 18, "phonocardiogram", "heart sounds", "murmur"], ["Audiometry (diagnostic)", 18, "hearing test"]]}, {"q": 14, "title": "Ultrasound and infrasound", "full": "Ultrasound and infrasound: physical basis of their biological activity. Production and therapeutic applications of ultrasound in medicine.", "pages": [19, 20], "terms": [["Ultrasound and infrasound", 19, "ultrasound", "infrasound"], ["Thermal and mechanical effects, cavitation", 19, "cavitation", "thermal effect"], ["Piezoelectric effect", 19, "piezoelectric", "how ultrasound is produced"], ["Therapeutic ultrasound", 19, "physiotherapy", "tumour treatment", "hifu", "drug delivery", "ultrasound cleaning"], ["Absorption coefficient (I = I₀e⁻ᵏᵈ)", 20, "absorption coefficient"], ["Ultrasound transducer and probes", 20, "transducer", "probe", "phased array"], ["Phonophoresis", 20]]}, {"q": 15, "title": "Echography and Doppler", "full": "Ultrasound diagnostic methods: echography and dopplerography.", "pages": [21], "terms": [["Echography", 21, "echo", "ultrasound imaging", "sonography"], ["Dopplerography", 21, "doppler", "doppler effect", "colour doppler", "spectral doppler", "power doppler"]]}, {"q": 16, "title": "Electric current and impedance", "full": "Electric current: basic concepts. Active and reactive resistance. Electrical impedance.", "pages": [22, 23], "terms": [["Electric current", 22, "ampere"], ["Ohm’s law", 22, "ohm", "ohms law"], ["Active resistance", 22, "resistance"], ["Reactive resistance (reactance)", 22, "reactance", "capacitive", "inductive"], ["Electrical impedance", 22, "impedance", "bioimpedance", "body fat"], ["Voltage and charges", 23, "voltage", "potential difference", "free charges", "bound charges"], ["Kirchhoff’s current law", 23, "kirchhoff", "kirchoff"], ["Rheography", 23, "rheograph"], ["Iontophoresis", 23], ["Cytometry (electrical)", 23]]}, {"q": 17, "title": "Electric current in tissue and safety", "full": "Effects of the electric current produced in biological tissue. Physical basis of the medical treatment procedures with electric current. Basic principles of electrical safety.", "pages": [24], "terms": [["Thermal effect (Joule heating)", 24, "joule", "thermal effect"], ["Electrochemical effect", 24, "electrolysis"], ["Nerve and muscle excitation", 24, "excitation"], ["Electrotherapy", 24], ["Electrosurgery", 24, "cauterize", "coagulate"], ["Pacemakers and neurostimulators", 24, "pacemaker"], ["ECG, EEG, EMG", 24, "eeg", "emg"], ["Electrical safety and grounding", 24, "electric shock", "grounding", "earthing"]]}, {"q": 18, "title": "ECG and defibrillators", "full": "Physical bases of electrocardiography. Defibrillators.", "pages": [25], "terms": [["Electrocardiogram (ECG)", 25, "ecg", "ekg", "electrocardiography", "pqrst"], ["Cardiac conduction system", 25, "sa node", "av node", "bundle of his", "purkinje"], ["Defibrillators", 25, "defibrillator", "aed", "icd", "ventricular fibrillation"]]}, {"q": 19, "title": "Electromagnetic radiation", "full": "Characteristics and spectrum of electromagnetic radiation. Generation and biological effects of electromagnetic radiation.", "pages": [26], "terms": [["Electromagnetic radiation", 26, "emr", "em wave"], ["Wavelength, amplitude, frequency, energy (E = hf)", 26, "wavelength", "photon energy"], ["Electromagnetic spectrum", 26, "spectrum", "radio", "microwave", "gamma"], ["Ionising vs non-ionising", 26, "non ionizing", "ionizing"], ["Polarisation (definition)", 26]]}, {"q": 20, "title": "Infrared and ultraviolet light", "full": "Infrared and ultraviolet light. Sources and sensors of infrared and ultraviolet light. Effects of infrared and ultraviolet light on the human. Medical applications of infrared and ultraviolet light.", "pages": [27], "terms": [["Infrared light", 27, "infrared", "ir", "thermography", "thermal camera"], ["Ultraviolet light", 27, "ultraviolet", "uv", "uva", "uvb", "uvc", "vitamin d", "sunburn"]]}, {"q": 21, "title": "Geometric optics and fibre optics", "full": "Fundamentals of geometric optics. Refraction and reflection of light. Fiber optics. Endoscopes.", "pages": [28], "terms": [["Reflection of light", 28, "law of reflection", "specular", "diffuse"], ["Refraction and Snell’s law", 28, "snell", "snells law", "refractive index"], ["Total internal reflection and fibre optics", 28, "fiber optics", "fibre optics", "total internal reflection"], ["Endoscopes", 28, "endoscopy", "gastroscopy", "colonoscopy", "arthroscopy"]]}, {"q": 22, "title": "Lenses and aberrations", "full": "Optical lenses and their optical aberrations.", "pages": [29], "terms": [["Convex and concave lenses", 29, "convex", "concave", "lens"], ["Image formation", 29, "real image", "virtual image"], ["Optical aberrations", 29, "spherical aberration", "chromatic aberration", "astigmatism", "coma"]]}, {"q": 23, "title": "Light microscope", "full": "Light microscope: magnification and resolution. Limit of resolution of the light microscope. Methods for observation with a light microscope.", "pages": [30], "terms": [["Magnification", 30], ["Resolution and its limit (0.61λ/NA)", 30, "resolution", "numerical aperture", "na", "diffraction"], ["Bright-field and dark-field microscopy", 30, "bright field", "dark field", "phase contrast", "fluorescence microscopy", "polarizing microscopy"]]}, {"q": 24, "title": "The eye and colour vision", "full": "Optical and receptor systems of the human eye. Accommodation and refractive power of the human eye. Optical aberrations of the eye and their correction. Mechanism of colour vision.", "pages": [31], "terms": [["Optical system of the eye", 31, "cornea", "lens", "aqueous humour", "vitreous"], ["Rods and cones", 31, "rods", "cones", "photoreceptors"], ["Refractive power (dioptres)", 31, "dioptre", "diopter", "60d"], ["Accommodation and presbyopia", 31, "accommodation", "presbyopia", "ciliary muscle"], ["Myopia, hyperopia, astigmatism", 31, "myopia", "hyperopia", "hypermetropia", "short sighted", "long sighted"], ["Colour vision and colour blindness", 31, "trichromatic", "colour blindness", "protanopia", "deuteranopia", "tritanopia"]]}, {"q": 25, "title": "Photometry", "full": "Photometric quantities and units. Spectral sensitivity of the eye.", "pages": [32], "terms": [["Luminous flux (lumen)", 32, "lumen", "luminous flux"], ["Luminous intensity (candela)", 32, "candela"], ["Illuminance (lux)", 32, "lux", "illuminance"], ["Luminance", 32, "cd/m2"], ["Photopic and scotopic vision", 32, "photopic", "scotopic", "555 nm", "spectral sensitivity"]]}, {"q": 26, "title": "Polarisation of light", "full": "Polarization of light. Optical methods for the study of biopolymers and drugs: polarimetry, circular dichroism and birefringence.", "pages": [33], "terms": [["Polarised light", 33, "polarization", "polarisation", "linear polarization", "circular polarization"], ["Polarimetry and specific rotation", 33, "polarimetry", "optically active", "chiral", "specific rotation"], ["Circular dichroism", 33, "cd spectroscopy"], ["Birefringence", 33, "double refraction", "ordinary ray"]]}, {"q": 27, "title": "Light absorption and Beer–Lambert", "full": "Absorption of light by atoms and molecules. Energy levels and absorption spectrum of atoms and molecules. Law of Bouguer-Lambert-Beer. Application of spectrophotometry in medicine.", "pages": [34], "terms": [["Absorption spectra (atoms vs molecules)", 34, "energy levels", "absorption spectrum", "line spectrum", "band spectrum"], ["Bouguer–Lambert–Beer law", 34, "beer lambert", "bouguer", "absorbance", "molar absorptivity"], ["Spectrophotometry and photocolorimetry", 34, "spectrophotometer", "spectrometer", "photocolorimetry", "blood glucose"]]}, {"q": 28, "title": "Light scattering", "full": "Light scattering from polydisperse systems. Turbidimetry and nephelometry.", "pages": [35], "terms": [["Polydisperse systems", 35], ["Rayleigh and Mie scattering", 35, "rayleigh", "mie", "scattering"], ["Turbidimetry", 35], ["Nephelometry", 35, "nephelometer"]]}, {"q": 29, "title": "Luminescence and flow cytometry", "full": "Luminescence and photoluminescence. Application of fluorescence analysis in medicine. Flow cytometer.", "pages": [36], "terms": [["Luminescence and its types", 36, "luminescence", "chemiluminescence", "bioluminescence"], ["Fluorescence and phosphorescence", 36, "fluorescence", "phosphorescence", "photoluminescence"], ["Stokes’ law", 36, "stokes", "stokes shift"], ["Flow cytometry", 36, "flow cytometer", "facs"], ["Fluorescence in medicine", 36, "immunofluorescence", "fish"]]}, {"q": 30, "title": "Ionising radiation and photon interactions", "full": "Ionizing radiation: direct and indirect. Interaction of photon radiation with matter: coherent scattering, photoelectric absorption, noncoherent scattering (Compton effect), production of pair e−e+. Linear attenuation coefficient.", "pages": [37], "terms": [["Directly and indirectly ionising radiation", 37, "ionizing radiation", "ionising", "alpha", "beta", "neutron"], ["Coherent (elastic) scattering", 37, "rayleigh scattering", "coherent scattering"], ["Photoelectric absorption", 37, "photoelectric", "photoelectron"], ["Compton scattering", 37, "compton", "incoherent scattering", "noncoherent"], ["Pair production", 37, "positron", "pair production"], ["Linear attenuation coefficient", 37, "attenuation", "mu"]]}, {"q": 31, "title": "X-rays and the X-ray tube", "full": "X-rays: properties and effects. Generation of X-rays by means of an X-ray tube. Bremsstrahlung and characteristic X-ray radiation.", "pages": [38], "terms": [["X-ray properties and effects", 38, "x ray", "xray", "deterministic", "stochastic"], ["X-ray tube", 38, "cathode", "anode"], ["Bremsstrahlung", 38, "braking radiation", "bremsstrahlung"], ["Characteristic X-rays", 38, "characteristic radiation"], ["X-ray image intensifier (REOP)", 38, "reop", "electro optical converter"]]}, {"q": 32, "title": "X-ray imaging and contrast", "full": "Imaging with X-rays. Attenuation of monochromatic X-ray radiation by an absorbing layer. Physical basis of X-ray diagnostics. Basic elements of the X-ray machine. Radiographic contrast agents.", "pages": [39], "terms": [["How X-ray images form", 39, "radiograph", "x ray imaging"], ["Attenuation of X-rays", 39], ["X-ray machine parts", 39, "collimator", "filter", "x ray machine"], ["Contrast agents", 39, "contrast", "iodine", "barium"]]}, {"q": 33, "title": "Nuclear medicine and radioactive decay", "full": "Basics of nuclear medicine: alpha and beta radioactive decay, isomeric transition. Activity A, half-life T½. (Numbered 31 in the notes.)", "pages": [40], "terms": [["Alpha decay", 40, "alpha particle"], ["Beta decay (β⁻ and β⁺)", 40, "beta minus", "beta plus", "positron emission"], ["Isomeric transition", 40, "isomeric", "technetium", "tc 99m", "gamma emission"], ["Activity (A = λN)", 40, "activity", "decay constant", "becquerel"], ["Half-life (T½ = 0.693/λ)", 40, "half life", "halflife", "t1/2"], ["Nuclear medicine", 40, "radioisotope", "isotope"]]}];
+const FS = [["Kelvin conversion", "K = °C + 273.15", 1, 2, ""], ["Specific heat", "Q = c·m·ΔT", 1, 2, "Q heat, c specific heat, m mass, ΔT change in temperature"], ["Heat conduction", "Q/t = k·A·(T<sub>hot</sub> − T<sub>cold</sub>) / d", 2, 3, "k thermal conductivity, A area, d thickness"], ["Metabolic rate", "M = Q + A", 2, 3, "Q heat, A mechanical work"], ["Hooke’s law", "F = k·x", 4, 5, "k stiffness, x change in length"], ["Young’s modulus", "E = stress / strain", 8, 10, ""], ["Flow rate", "Q = V / t", 6, 6, "V volume, t time"], ["Viscosity", "η = (F/A) / (Δv/Δz)", 6, 6, "shear stress divided by velocity gradient"], ["Laplace pressure", "ΔP = 2γ / r", 6, 6, "γ surface tension, r radius (also alveoli, page 11)"], ["Continuity equation", "S<sub>1</sub>v<sub>1</sub> = S<sub>2</sub>v<sub>2</sub>", 7, 7, "S cross-section area, v velocity"], ["Bernoulli’s equation", "P + ½ρv² + ρgh = constant", 7, 7, "P pressure, ρ density, v velocity, h height"], ["Hydraulic resistance", "R = 8ηL / πr⁴", 7, 7, "η viscosity, L length, r radius"], ["Poiseuille’s law", "Q = πr⁴(P<sub>1</sub> − P<sub>2</sub>) / 8ηL", 7, 8, "also airway resistance, page 12"], ["Reynolds number", "Re = 2rρv / η", 7, 8, "above a critical value flow turns turbulent"], ["Transmural pressure", "P<sub>tm</sub> = P<sub>inside</sub> − P<sub>outside</sub>", 8, 9, ""], ["Compliance", "C = ΔV / ΔP", 8, 9, "same idea for the lungs, page 11"], ["Mean arterial pressure", "MAP = DBP + ⅓(SBP − DBP)", 8, 9, ""], ["Pulse wave velocity", "PWV = √(E·h / 2rρ)", 8, 10, "E elastic modulus, h wall thickness, r radius, ρ blood density"], ["Cardiac output", "CO = SV × HR", 8, 10, "SV stroke volume, HR heart rate"], ["Speed of sound", "v = √(E / ρ)", 10, 13, "E elasticity of the medium, ρ density"], ["Acoustic impedance", "Z = ρ·v", 10, 13, "ρ density, v speed of sound"], ["Harmonic oscillation", "F = −k·y", 10, 14, ""], ["Frequency and period", "f = 1 / T", 10, 14, ""], ["Sound intensity level", "L = 10·log(I / I<sub>0</sub>) dB", 11, 15, "I<sub>0</sub> = 10⁻¹² W/m²"], ["Wavelength", "λ = v / f", 14, 19, ""], ["Ultrasound absorption", "I = I<sub>0</sub>·e<sup>−kd</sup>", 14, 20, "k absorption coefficient, d depth"], ["Doppler shift", "Δf = f·v / c", 15, 21, "as written in the notes; the full echo form is Δf = 2f·v·cosθ / c"], ["Ohm’s law", "I = V / R", 16, 22, ""], ["Impedance", "Z = √(R² + X²)", 16, 22, "R active resistance, X reactance"], ["Joule heating", "ΔQ = R·I²·t", 17, 24, ""], ["Photon energy", "E = h·f", 19, 26, "h Planck’s constant"], ["Speed of light", "c = 3 × 10⁸ m/s", 19, 26, ""], ["Snell’s law", "n<sub>1</sub>·sin θ<sub>1</sub> = n<sub>2</sub>·sin θ<sub>2</sub>", 21, 28, "n refractive index, θ angle"], ["Microscope magnification", "M = M<sub>objective</sub> × M<sub>eyepiece</sub>", 23, 30, ""], ["Resolution limit", "δ = 0.61·λ / NA", 23, 30, "NA numerical aperture; about 0.2 µm at best"], ["Optical power", "Φ = 1 / f", 24, 31, "in dioptres when f is in metres; whole eye about 60 D"], ["Candela", "1 cd = 1 lm / sr", 25, 32, ""], ["Specific rotation", "[α] = observed rotation / (path length × concentration)", 26, 33, ""], ["Bouguer–Lambert law", "Φ = Φ<sub>0</sub>·e<sup>−kl</sup>", 27, 34, ""], ["Beer–Lambert law", "A = ε·c·l", 27, 34, "ε molar absorptivity, c concentration, l path length"], ["Linear attenuation", "I = I<sub>0</sub>·e<sup>−μx</sup>", 30, 37, "μ linear attenuation coefficient, x thickness (also page 39)"], ["Activity", "A = λ·N", 33, 40, "λ decay constant, N number of nuclei"], ["Half-life", "T<sub>½</sub> = ln 2 / λ ≈ 0.693 / λ", 33, 40, ""]];
+const NP = 40;
+
+const byQ = {}; QS.forEach(q => byQ[q.q] = q);
+const qOfPage = p => QS.find(q => q.pages.includes(p)) || null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pageSrc = n => `pages/${String(n).padStart(2,"0")}.webp`;
+
+/* revised progress, kept in this browser only */
+let done = new Set();
+try { done = new Set(JSON.parse(localStorage.getItem("phys-revised") || "[]")); } catch(e){}
+function saveDone(){ try { localStorage.setItem("phys-revised", JSON.stringify([...done])); } catch(e){} }
+function toggleDone(n){ done.has(n) ? done.delete(n) : done.add(n); saveDone(); buildToc(); render(); }
+
+/* search */
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[’']/g,"").replace(/[^a-z0-9/]+/g," ").trim();
+function bigr(s){ s=s.replace(/ /g,""); const m=new Map(); for(let i=0;i<s.length-1;i++){const b=s.slice(i,i+2); m.set(b,(m.get(b)||0)+1);} return m; }
+function dice(a,b){ if(a===b) return 1; if(a.length<2||b.length<2) return 0; const A=bigr(a),B=bigr(b); let i=0,na=0,nb=0; A.forEach(v=>na+=v); B.forEach(v=>nb+=v); A.forEach((v,k)=>{ if(B.has(k)) i+=Math.min(v,B.get(k)); }); return 2*i/(na+nb); }
+function score(q,c){
+  if(!q||!c) return 0; if(q===c) return 100; if(c.startsWith(q)) return 90;
+  const qw=q.split(" "), cw=c.split(" ");
+  if(qw.every(w=>cw.some(x=>x.startsWith(w)))) return 80;
+  if(q.length>=3 && c.includes(q)) return 70;
+  const f=Math.max(dice(q,c), qw.reduce((s,w)=>s+Math.max(...cw.map(x=>dice(w,x))),0)/qw.length*.96);
+  return f>=.6 ? Math.round(18+45*f) : 0;
+}
+const ITEMS = [];
+QS.forEach(q => {
+  ITEMS.push({kind:"q", q, cands:[q.title, q.full].map(norm)});
+  q.terms.forEach(t => ITEMS.push({kind:"t", q, name:t[0], page:t[1], cands:[t[0].replace(/\(.*?\)/g,""), ...t.slice(2)].map(norm)}));
+});
+FS.forEach((f,i) => ITEMS.push({kind:"f", q:byQ[f[2]], name:f[0], fx:f[1], page:f[3], i, cands:[norm(f[0]), norm(f[0]+" formula"), norm(f[0]+" equation")]}));
+function search(raw){
+  const q = norm(raw);
+  const m = q.match(/^(?:q|question|qn|no)?\s*(\d{1,2})$/);
+  if (m){ const n=+m[1]; if (byQ[n]) return [{kind:"q", q:byQ[n], s:100}]; return n===5 ? [{kind:"missing"}] : []; }
+  const pm = q.match(/^(?:p|pg|page)\s*(\d{1,2})$/);
+  if (pm){ const n=+pm[1]; return n>=1 && n<=NP ? [{kind:"p", page:n, q:qOfPage(n), s:100}] : []; }
+  const out=[];
+  ITEMS.forEach(it => { let s=0; it.cands.forEach(c => s=Math.max(s,score(q,c))); if (it.kind==="q" && s<70) s=Math.min(s,55); if (s>=45) out.push({...it, s: s + (it.kind==="f" && /formula|equation|law/.test(q) ? 3 : 0)}); });
+  out.sort((a,b)=>b.s-a.s || (a.kind==="q"?-1:0) - (b.kind==="q"?-1:0) || (a.page||a.q.pages[0])-(b.page||b.q.pages[0]));
+  const seen=new Set(), res=[];
+  for (const r of out){ const key=r.kind+(r.name||r.q.q)+(r.page||""); if(seen.has(key)) continue; seen.add(key); res.push(r); if(res.length>=10) break; }
+  return res;
+}
+const qEl=$("q"), resEl=$("results");
+let res=[], idx=-1;
+function renderResults(){
+  const raw=qEl.value.trim();
+  if(!raw){ resEl.classList.remove("open"); resEl.innerHTML=""; res=[]; return; }
+  res = search(raw);
+  let h="";
+  if (res.length===1 && res[0].kind==="missing"){ h=`<div class="notice"><p>Question 5 isn’t in these notes.</p><p class="sub">The notes jump from question 4 (deformation) to question 6 (liquids).</p></div>`; res=[]; }
+  else if (!res.length) h=`<div class="notice"><p>Nothing matches “${esc(raw)}”.</p><p class="sub">Try a shorter word, a question number like 17, or open the formula sheet.</p></div>`;
+  res.forEach((r,i) => {
+    const qn = r.q ? `Q${r.q.q}` : "";
+    if (r.kind==="q") h+=`<button class="res" data-i="${i}"><span class="qn">${qn}</span><span class="body"><span class="nm">${esc(r.q.title)}</span><span class="meta">Whole question</span></span><span class="pg">p. ${r.q.pages.join(", ")}</span></button>`;
+    else if (r.kind==="t") h+=`<button class="res" data-i="${i}"><span class="qn">${qn}</span><span class="body"><span class="nm">${esc(r.name)}</span><span class="meta">${esc(r.q.title)}</span></span><span class="pg">p. ${r.page}</span></button>`;
+    else if (r.kind==="f") h+=`<button class="res" data-i="${i}"><span class="qn">${qn}</span><span class="body"><span class="nm">${esc(r.name)}</span><span class="meta f">${r.fx}</span></span><span class="pg">p. ${r.page}</span></button>`;
+    else if (r.kind==="p") h+=`<button class="res" data-i="${i}"><span class="qn">${qn}</span><span class="body"><span class="nm">Page ${r.page}</span><span class="meta">${r.q ? esc(r.q.title) : "Cover"}</span></span></button>`;
+  });
+  resEl.innerHTML=h; resEl.classList.add("open"); if(res.length) setActive(0);
+}
+function setActive(i){ idx=i; resEl.querySelectorAll(".res").forEach(el=>el.classList.toggle("active", +el.dataset.i===i)); const el=resEl.querySelector(`.res[data-i="${i}"]`); if(el) el.scrollIntoView({block:"nearest"}); }
+function choose(i){
+  const r=res[i]; if(!r) return;
+  resEl.classList.remove("open"); qEl.blur();
+  if (r.kind==="q") nav({q:r.q.q, page:r.q.pages[0]});
+  else nav({q:r.q ? r.q.q : null, page:r.page});
+}
+qEl.addEventListener("input", renderResults);
+qEl.addEventListener("focus", () => { if (qEl.value.trim()){ renderResults(); setTimeout(()=>qEl.select(),0); } });
+qEl.addEventListener("keydown", e => {
+  if (e.key==="ArrowDown" && res.length){ e.preventDefault(); setActive(Math.min(res.length-1, idx+1)); }
+  else if (e.key==="ArrowUp" && res.length){ e.preventDefault(); setActive(Math.max(0, idx-1)); }
+  else if (e.key==="Enter"){ e.preventDefault(); if(res.length) choose(Math.max(0,idx)); }
+  else if (e.key==="Escape"){ qEl.value=""; resEl.classList.remove("open"); qEl.blur(); }
+});
+resEl.addEventListener("click", e => { const b=e.target.closest(".res"); if(b) choose(+b.dataset.i); });
+document.addEventListener("pointerdown", e => { if(!e.target.closest(".search")) resEl.classList.remove("open"); });
+
+/* contents */
+const tocEl=$("toc");
+const TICK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>`;
+function buildToc(){
+  const n = done.size, tot = QS.length;
+  let h = `<div class="progress"><span><b>${n}</b> of ${tot} revised</span><span class="track"><span class="fill" style="width:${(n/tot*100).toFixed(1)}%"></span></span></div>`;
+  GROUPS.forEach(([g, nums]) => {
+    h += `<h2>${g}</h2><ul>`;
+    nums.forEach(num => {
+      const q = byQ[num];
+      const cur = state.view==="page" && state.q===num;
+      h += `<li class="${done.has(num)?"done":""}"><button class="q" data-q="${num}" ${cur?'aria-current="true"':""}><span class="num">${num}</span><span class="nm${cur?" mark":""}">${q.title}</span><span class="pp">${q.pages.length>1 ? q.pages[0]+"–"+q.pages[q.pages.length-1] : q.pages[0]}</span></button><button class="tick" data-tick="${num}" aria-label="Mark question ${num} as revised" aria-pressed="${done.has(num)}">${TICK}</button></li>`;
+    });
+    h += `</ul>`;
+  });
+  h += `<div class="extra"><button class="btn" id="fsBtn" aria-pressed="${state.view==="formulas"}">Formula sheet</button><p class="note">Question 5 isn’t in these notes. Ticks are saved in this browser only.</p></div>`;
+  tocEl.innerHTML = h;
+}
+tocEl.addEventListener("click", e => {
+  const t = e.target.closest("[data-tick]"); if (t){ toggleDone(+t.dataset.tick); return; }
+  const b = e.target.closest("button.q"); if (b){ const q=byQ[+b.dataset.q]; nav({q:q.q, page:q.pages[0]}); closeTocMobile(); return; }
+  if (e.target.closest("#fsBtn")){ nav({view:"formulas"}); closeTocMobile(); }
+});
+function closeTocMobile(){ if (matchMedia("(max-width: 880px)").matches){ tocEl.classList.remove("open"); $("tocToggle").setAttribute("aria-expanded","false"); } }
+$("tocToggle").addEventListener("click", () => { const o=tocEl.classList.toggle("open"); $("tocToggle").setAttribute("aria-expanded", o?"true":"false"); });
+
+/* views */
+const state = {view:"page", page:1, q:null};
+function nav(o){
+  if (o.view==="formulas"){ state.view="formulas"; setHash("formulas"); }
+  else {
+    state.view="page"; state.page=Math.max(1,Math.min(NP,o.page));
+    const pq = qOfPage(state.page); state.q = pq ? pq.q : null;
+    setHash(state.page===1 ? "" : (state.q && byQ[state.q].pages[0]===state.page ? "q"+state.q : "page-"+state.page));
+  }
+  buildToc(); render();
+  const top=$("viewer").getBoundingClientRect().top;
+  if (top < 0 || o.scroll) $("viewer").scrollIntoView({block:"start"});
+}
+function setHash(h){ try { history.replaceState(null, "", h ? "#"+h : location.pathname + location.search); } catch(e){} }
+function render(){
+  const v=$("viewer");
+  if (state.view==="formulas"){ v.innerHTML = formulasHtml(); return; }
+  const p=state.page, q=state.q ? byQ[state.q] : null;
+  let h="";
+  if (q){
+    const on = done.has(q.q);
+    h += `<div class="qhead"><div class="qbadge" aria-hidden="true">${q.q}</div><div class="qtext"><div class="eyebrow">Exam question ${q.q}</div><h1>${q.title}</h1><p>${q.full}</p></div>
+      <div class="qact"><button class="btn ${on?"on":""}" id="doneBtn" aria-pressed="${on}">${on?"Revised":"Mark as revised"}</button><button class="btn" id="copyBtn">Copy link</button></div></div>`;
+  } else {
+    h += `<div class="qhead"><div class="qtext"><div class="eyebrow">Cover</div><h1>Physics final exam notes</h1><p>Search above, pick a question from the list, or open the formula sheet. Swipe or use the arrow keys to turn pages.</p></div><div class="qact"><button class="btn" id="fsOpen">Formula sheet</button></div></div>`;
+  }
+  h += `<div class="navrow"><div class="chips">${q && q.pages.length>1 ? `<span class="lbl">Pages for this question</span>` + q.pages.map(n=>`<button class="chip ${n===p?"here":""}" data-page="${n}">${n}</button>`).join("") : ""}</div>
+    <div class="pnav"><span class="pnum">Page <b>${p}</b> of ${NP}</span><button class="btn" id="prev" ${p===1?"disabled":""} aria-label="Previous page">Previous</button><button class="btn" id="next" ${p===NP?"disabled":""} aria-label="Next page">Next</button></div></div>
+    <div class="stage" id="stage"><img src="${pageSrc(p)}" alt="Page ${p} of the physics notes${q ? ", question "+q.q+": "+q.title : ""}" width="1237" height="1600"></div>`;
+  const terms = q ? q.terms.filter(t => t[1]===p) : [];
+  if (terms.length) h += `<div class="terms"><h3>On this page</h3><div class="chips">${terms.map(t=>`<span class="term">${esc(t[0])}</span>`).join("")}</div></div>`;
+  const fsHere = FS.filter(f => f[3]===p);
+  if (fsHere.length) h += `<div class="terms"><h3>Formulas on this page</h3><div class="chips">${fsHere.map(f=>`<span class="term">${f[0]}: ${f[1]}</span>`).join("")}</div></div>`;
+  h += `<p class="hint">Pinch to zoom into the handwriting. Press / to search.</p>`;
+  v.innerHTML = h;
+  [p+1,p-1].forEach(n => { if(n>=1&&n<=NP){ const i=new Image(); i.src=pageSrc(n); } });
+}
+function formulasHtml(){
+  let h = `<div class="fs"><h1>Formula sheet</h1><p>Every formula in the notes, grouped like the exam. Tap a page number to see it in the handwritten notes.</p>`;
+  GROUPS.forEach(([g, nums]) => {
+    const rows = FS.filter(f => nums.includes(f[2]));
+    if (!rows.length) return;
+    h += `<section class="fgroup"><h2>${g}</h2>` + rows.map(f => `<div class="frow"><span class="fn">${f[0]}</span><span class="fx">${f[1]}</span><button class="chip fp" data-page="${f[3]}" aria-label="${f[0]}, page ${f[3]}">p. ${f[3]}</button>${f[4] ? `<span class="fm">${f[4]}</span>` : ""}</div>`).join("") + `</section>`;
+  });
+  return h + `</div>`;
+}
+$("viewer").addEventListener("click", e => {
+  const c = e.target.closest("[data-page]"); if (c){ nav({page:+c.dataset.page, scroll: state.view==="formulas"}); return; }
+  if (e.target.closest("#prev")) nav({page:state.page-1});
+  else if (e.target.closest("#next")) nav({page:state.page+1});
+  else if (e.target.closest("#doneBtn")) toggleDone(state.q);
+  else if (e.target.closest("#fsOpen")) nav({view:"formulas"});
+  else if (e.target.closest("#copyBtn")){
+    const b=e.target.closest("#copyBtn"), url=location.href.split("#")[0] + "#q" + state.q;
+    const ok=()=>{ b.textContent="Link copied"; setTimeout(()=>b.textContent="Copy link",1800); };
+    try { navigator.clipboard.writeText(url).then(ok, ()=>{ b.textContent=url; }); } catch(err){ b.textContent=url; }
+  }
+});
+
+/* keys and swipe */
+document.addEventListener("keydown", e => {
+  const typing=/INPUT|TEXTAREA/.test(document.activeElement.tagName);
+  if (e.key==="/" && !typing){ e.preventDefault(); qEl.focus(); qEl.select(); return; }
+  if (typing || state.view!=="page") return;
+  if (e.key==="ArrowRight" && state.page<NP) nav({page:state.page+1});
+  else if (e.key==="ArrowLeft" && state.page>1) nav({page:state.page-1});
+});
+let tx=null, ty=null;
+$("viewer").addEventListener("touchstart", e => { if(!e.target.closest("#stage")||e.touches.length!==1){tx=null;return;} tx=e.touches[0].clientX; ty=e.touches[0].clientY; }, {passive:true});
+$("viewer").addEventListener("touchend", e => {
+  if (tx===null) return; if (window.visualViewport && window.visualViewport.scale>1.05){ tx=null; return; }
+  const t=e.changedTouches[0], dx=t.clientX-tx, dy=t.clientY-ty; tx=null;
+  if (Math.abs(dx)>60 && Math.abs(dx)>1.6*Math.abs(dy)){ const n=state.page+(dx<0?1:-1); if(n>=1&&n<=NP) nav({page:n}); }
+}, {passive:true});
+
+/* hash routes: #q7, #page-8, #formulas */
+function fromHash(){
+  const h=location.hash.slice(1);
+  if (h==="formulas") return {view:"formulas"};
+  let m=h.match(/^q(\d{1,2})$/); if (m && byQ[+m[1]]) return {q:+m[1], page:byQ[+m[1]].pages[0]};
+  m=h.match(/^page-(\d{1,2})$/); if (m) return {page:+m[1]};
+  return {page:1};
+}
+window.addEventListener("hashchange", () => nav(fromHash()));
+const narrow = matchMedia("(max-width: 560px)");
+const setPh = () => qEl.placeholder = narrow.matches ? "e.g. Poiseuille, Q17, half-life" : "Search a topic, formula or question number, e.g. Poiseuille, Q17";
+setPh(); try { narrow.addEventListener("change", setPh); } catch(e){}
+nav(fromHash());
+</script>
+</body>
+</html>
