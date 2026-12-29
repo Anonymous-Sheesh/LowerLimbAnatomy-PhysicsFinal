@@ -673,6 +673,7 @@ nav(fromHash());
 <style>#themeBtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:1000;width:48px;height:48px;border-radius:50%;border:1px solid var(--rule);background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font-size:22px;line-height:1;cursor:pointer}
 #offlineNote{position:fixed;left:14px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:1000;padding:8px 14px;border-radius:99px;background:var(--ink);color:var(--paper);font-size:.9rem}
 body{padding-bottom:72px}
+#offlineNote{bottom:calc(74px + env(safe-area-inset-bottom,0px))!important}
 @media print{#themeBtn,#offlineNote{display:none}}</style>
 <script>
 (function(){
@@ -682,6 +683,27 @@ body{padding-bottom:72px}
   b.onclick=function(){r.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}paint();document.dispatchEvent(new Event("themechange"))};
   try{mq.addEventListener("change",function(){paint();document.dispatchEvent(new Event("themechange"))})}catch(e){}
   paint();
+})();
+</script>
+<button type="button" id="installBtn">⬇️ Download app</button>
+<div id="installHelp" role="dialog" aria-label="How to install" hidden><p></p><button type="button">OK</button></div>
+<style>#installBtn{position:fixed;right:72px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:1000;height:48px;padding:0 18px;border-radius:99px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font:inherit;font-weight:700;cursor:pointer}
+#installHelp{position:fixed;left:14px;right:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-width:420px;margin-left:auto;z-index:1001;padding:16px;border-radius:14px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);box-shadow:var(--shadow);white-space:pre-line}
+#installHelp p{margin:0 0 12px}#installHelp button{font:inherit;padding:8px 20px;border-radius:99px;border:1px solid var(--rule);background:var(--paper);color:var(--ink)}
+#installHelp[hidden],#installBtn[hidden]{display:none}
+@media print{#installBtn,#installHelp{display:none}}</style>
+<script>
+(function(){
+  var b=document.getElementById("installBtn"),h=document.getElementById("installHelp"),ask=null;
+  function say(t){h.firstChild.textContent=t;h.hidden=false}
+  h.lastChild.onclick=function(){h.hidden=true};
+  if(matchMedia("(display-mode: standalone)").matches||navigator.standalone||!("serviceWorker" in navigator)){b.hidden=true;return}
+  addEventListener("beforeinstallprompt",function(e){e.preventDefault();ask=e});
+  addEventListener("appinstalled",function(){b.hidden=true;say("Installed. Open Notes from your home screen once while you still have internet.")});
+  b.onclick=function(){
+    if(ask){ask.prompt();ask=null;return}
+    say(/iPad|iPhone|iPod/.test(navigator.userAgent)?"Tap Share, then Add to Home Screen.":"In Chrome, tap \u22EE (top right), then Add to Home screen, then Install.\nAlready installed? Open Notes from your apps.");
+  };
 })();
 </script>
 <script>

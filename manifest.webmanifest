@@ -17,5 +17,8 @@
    "sizes": "512x512",
    "type": "image/png"
   }
- ]
+ ],
+ "id": "./",
+ "orientation": "any",
+ "description": "Anatomy and physics notes that work offline"
 }
