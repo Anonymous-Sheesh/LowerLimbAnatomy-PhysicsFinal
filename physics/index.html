@@ -222,7 +222,7 @@ footer.credit .src{border-top:0; padding-top:6px; color:var(--muted); font-size:
 .oral .ans{margin:14px 0 0; padding-top:14px; border-top:1px solid var(--rule); font-size:1.0625rem}
 @media (max-width:560px){ .modes{gap:5px} .modes button{flex:1 1 auto; padding:6px 4px; font-size:.95rem} }
 </style>
-<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>window.isDark=function(){var t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icon-192.png">
 </head>
@@ -263,7 +263,8 @@ const byQ = {}; QS.forEach(q => byQ[q.q] = q);
 const qOfPage = p => QS.find(q => q.pages.includes(p)) || null;
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const pageSrc = n => `pages/${String(n).padStart(2,"0")}.webp`;
+const pageSrc = n => `${isDark()?"dark":"pages"}/${String(n).padStart(2,"0")}.webp`;
+document.addEventListener("themechange", () => document.querySelectorAll("img[data-page]").forEach(i => { const u=pageSrc(+i.dataset.page); i.src=u; if (i.parentElement.tagName==="A") i.parentElement.href=u; }));
 
 /* revised progress, kept in this browser only */
 let done = new Set();
@@ -500,7 +501,7 @@ function oralHtml(){
 $("viewer").addEventListener("click", e => {
   const o=e.target.closest("[data-opt]"); if (o){ pick(+o.dataset.opt); return; }
   if (e.target.closest("#qnext")){ advance(); return; }
-  const pk=e.target.closest("[data-peek]"); if (pk){ const n=+pk.dataset.peek; $("peek").innerHTML=`<a href="${pageSrc(n)}" target="_blank" rel="noopener"><img src="${pageSrc(n)}" alt="Page ${n} of the notes" width="1237" height="1600" style="display:block;width:100%;height:auto;max-height:45vh;object-fit:cover;object-position:top;margin-top:10px;border-radius:8px"></a><span class="y">Tap the page to open it full size.</span>`; pk.remove(); return; }
+  const pk=e.target.closest("[data-peek]"); if (pk){ const n=+pk.dataset.peek; $("peek").innerHTML=`<a href="${pageSrc(n)}" target="_blank" rel="noopener"><img data-page="${n}" src="${pageSrc(n)}" alt="Page ${n} of the notes" width="1237" height="1600" style="display:block;width:100%;height:auto;max-height:45vh;object-fit:cover;object-position:top;margin-top:10px;border-radius:8px"></a><span class="y">Tap the page to open it full size.</span>`; pk.remove(); return; }
   const g=e.target.closest("[data-go]"); if (!g) return;
   const d=g.dataset, a=d.go;
   if (a==="page"||a==="notes") nav({page:+d.p, scroll:true});
@@ -600,7 +601,7 @@ function render(){
   }
   h += `<div class="navrow"><div class="chips">${q && q.pages.length>1 ? `<span class="lbl">Pages for this question</span>` + q.pages.map(n=>`<button class="chip ${n===p?"here":""}" data-page="${n}">${n}</button>`).join("") : ""}</div>
     <div class="pnav"><span class="pnum">Page <b>${p}</b> of ${NP}</span><button class="btn" id="prev" ${p===1?"disabled":""} aria-label="Previous page">Previous</button><button class="btn" id="next" aria-label="${last?"Quiz on this page":"Next page"}">${last?"Quiz":"Next"}</button></div></div>
-    <div class="stage" id="stage"><img src="${pageSrc(p)}" alt="Page ${p} of the physics notes${q ? ", question "+q.q+": "+q.title : ""}" width="1237" height="1600"></div>`;
+    <div class="stage" id="stage"><img data-page="${p}" src="${pageSrc(p)}" alt="Page ${p} of the physics notes${q ? ", question "+q.q+": "+q.title : ""}" width="1237" height="1600"></div>`;
   if (FIXES[p]) h += `<div class="fixes"><h3>Fix on this page</h3><ul>${FIXES[p].map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`;
   h += `<div class="pagefoot">${p>1?`<button class="btn" id="prev2" aria-label="Previous page">Back</button>`:""}<button class="btn primary" id="next2">${last?`Quiz me on ${q.pages.length>1?"this page":esc(q.title)}`:p===1?"Start reading":"Next page"}</button></div>`;
   const terms = q ? q.terms.filter(t => t[1]===p) : [];
@@ -678,8 +679,8 @@ body{padding-bottom:72px}
   var r=document.documentElement,b=document.getElementById("themeBtn"),mq=matchMedia("(prefers-color-scheme: dark)");
   function dark(){return r.dataset.theme?r.dataset.theme==="dark":mq.matches}
   function paint(){var d=dark();b.textContent=d?"\u2600\uFE0F":"\uD83C\uDF19";b.title=d?"Switch to light mode":"Switch to dark mode";b.setAttribute("aria-label",b.title)}
-  b.onclick=function(){r.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}paint()};
-  try{mq.addEventListener("change",paint)}catch(e){}
+  b.onclick=function(){r.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}paint();document.dispatchEvent(new Event("themechange"))};
+  try{mq.addEventListener("change",function(){paint();document.dispatchEvent(new Event("themechange"))})}catch(e){}
   paint();
 })();
 </script>

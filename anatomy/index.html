@@ -201,7 +201,7 @@ nav.toc{
   .stage img.loading{opacity:.35}
 }
 </style>
-<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>window.isDark=function(){var t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icon-192.png">
 </head>
@@ -500,7 +500,8 @@ function renderCard(a, card){
 }
 
 /* navigation */
-function src(n){ return "data:image/webp;base64," + PAGES[n-1]; }
+function src(n){ return isDark() ? `dark/${n}.webp` : "data:image/webp;base64," + PAGES[n-1]; }
+document.addEventListener("themechange", () => { const i=$("img"); if (i.getAttribute("src")) i.src = src(current); });
 function preload(n){ if (n>=1 && n<=NPDF){ const i = new Image(); i.src = src(n); } }
 function go(n, opts = {}){
   n = Math.max(1, Math.min(TOTAL, n|0));
@@ -690,8 +691,8 @@ body{padding-bottom:72px}
   var r=document.documentElement,b=document.getElementById("themeBtn"),mq=matchMedia("(prefers-color-scheme: dark)");
   function dark(){return r.dataset.theme?r.dataset.theme==="dark":mq.matches}
   function paint(){var d=dark();b.textContent=d?"\u2600\uFE0F":"\uD83C\uDF19";b.title=d?"Switch to light mode":"Switch to dark mode";b.setAttribute("aria-label",b.title)}
-  b.onclick=function(){r.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}paint()};
-  try{mq.addEventListener("change",paint)}catch(e){}
+  b.onclick=function(){r.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}paint();document.dispatchEvent(new Event("themechange"))};
+  try{mq.addEventListener("change",function(){paint();document.dispatchEvent(new Event("themechange"))})}catch(e){}
   paint();
 })();
 </script>

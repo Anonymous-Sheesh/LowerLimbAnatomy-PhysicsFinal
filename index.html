@@ -72,7 +72,7 @@ footer strong{color:var(--anat)}
 
 @media (max-width: 680px){ .subjects{grid-template-columns:1fr} .hand-note{display:none} }
 </style>
-<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>window.isDark=function(){var t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 </head>
@@ -147,8 +147,8 @@ body{padding-bottom:72px}
   var r=document.documentElement,b=document.getElementById("themeBtn"),mq=matchMedia("(prefers-color-scheme: dark)");
   function dark(){return r.dataset.theme?r.dataset.theme==="dark":mq.matches}
   function paint(){var d=dark();b.textContent=d?"\u2600\uFE0F":"\uD83C\uDF19";b.title=d?"Switch to light mode":"Switch to dark mode";b.setAttribute("aria-label",b.title)}
-  b.onclick=function(){r.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}paint()};
-  try{mq.addEventListener("change",paint)}catch(e){}
+  b.onclick=function(){r.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}paint();document.dispatchEvent(new Event("themechange"))};
+  try{mq.addEventListener("change",function(){paint();document.dispatchEvent(new Event("themechange"))})}catch(e){}
   paint();
 })();
 </script>
