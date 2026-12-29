@@ -203,7 +203,9 @@ nav.toc{
 </style>
 <script>window.isDark=function(){var t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../app-touch-180.png">
+<link rel="icon" href="../app-192.png">
+<meta name="apple-mobile-web-app-title" content="Phys Anatomy">
 </head>
 <body>
 <div class="site"><div class="sitebar">
@@ -691,13 +693,13 @@ body{padding-bottom:72px}
 (function(){
   var r=document.documentElement,b=document.getElementById("themeBtn"),mq=matchMedia("(prefers-color-scheme: dark)");
   function dark(){return r.dataset.theme?r.dataset.theme==="dark":mq.matches}
-  function paint(){var d=dark();b.textContent=d?"\u2600\uFE0F":"\uD83C\uDF19";b.title=d?"Switch to light mode":"Switch to dark mode";b.setAttribute("aria-label",b.title)}
+  function paint(){var d=dark();b.innerHTML=d?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>':'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';b.title=d?"Switch to light mode":"Switch to dark mode";b.setAttribute("aria-label",b.title)}
   b.onclick=function(){r.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}paint();document.dispatchEvent(new Event("themechange"))};
   try{mq.addEventListener("change",function(){paint();document.dispatchEvent(new Event("themechange"))})}catch(e){}
   paint();
 })();
 </script>
-<button type="button" id="installBtn">⬇️ Download app</button>
+<button type="button" id="installBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Download app</span></button>
 <div id="installHelp" role="dialog" aria-label="How to install" hidden><p></p><button type="button">OK</button></div>
 <style>#installBtn{position:fixed;right:72px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:1000;height:48px;padding:0 18px;border-radius:99px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font:inherit;font-weight:700;cursor:pointer}
 #installHelp{position:fixed;left:14px;right:14px;bottom:calc(72px + env(safe-area-inset-bottom,0px));max-width:420px;margin-left:auto;z-index:1001;padding:16px;border-radius:14px;border:1px solid var(--rule);background:var(--surface);color:var(--ink);box-shadow:var(--shadow);white-space:pre-line}
@@ -711,20 +713,24 @@ body{padding-bottom:72px}
   h.lastChild.onclick=function(){h.hidden=true};
   if(matchMedia("(display-mode: standalone)").matches||navigator.standalone||!("serviceWorker" in navigator)){b.hidden=true;return}
   addEventListener("beforeinstallprompt",function(e){e.preventDefault();ask=e});
-  addEventListener("appinstalled",function(){b.hidden=true;say("Installed. Open Notes from your home screen once while you still have internet.")});
+  addEventListener("appinstalled",function(){b.hidden=true;say("Installed. Open Phys Anatomy from your home screen once while you still have internet.")});
   addEventListener("scroll",function(){b.style.visibility=scrollY>150?"hidden":""},{passive:true});
   b.onclick=function(){
     if(ask){ask.prompt();ask=null;return}
-    say(/iPad|iPhone|iPod/.test(navigator.userAgent)?"Tap Share, then Add to Home Screen.":"In Chrome, tap \u22EE (top right), then Add to Home screen, then Install.\nAlready installed? Open Notes from your apps.");
+    say(/iPad|iPhone|iPod/.test(navigator.userAgent)?"Tap Share, then Add to Home Screen.":"In Chrome, tap \u22EE (top right), then Add to Home screen, then Install.\nAlready installed? Open Phys Anatomy from your apps.");
   };
 })();
 </script>
+<style>#themeBtn,#installBtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:12px;font:600 15px/1 var(--font,system-ui)}
+#themeBtn{width:44px}
+#installBtn{right:68px;padding:0 16px;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#installBtn[hidden]{display:none}</style>
 <script>
 if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
   var first=!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("../sw.js").then(function(){return navigator.serviceWorker.ready}).then(function(){
     if(!first)return;
-    var n=document.createElement("div");n.id="offlineNote";n.setAttribute("role","status");n.textContent="Saved for offline study \u2713";document.body.appendChild(n);setTimeout(function(){n.remove()},5000);
+    var n=document.createElement("div");n.id="offlineNote";n.setAttribute("role","status");n.textContent="Saved for offline study";document.body.appendChild(n);setTimeout(function(){n.remove()},5000);
   }).catch(function(){});
 }
 </script>
