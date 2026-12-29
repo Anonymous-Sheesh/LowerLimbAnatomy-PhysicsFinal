@@ -72,6 +72,9 @@ footer strong{color:var(--anat)}
 
 @media (max-width: 680px){ .subjects{grid-template-columns:1fr} .hand-note{display:none} }
 </style>
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 </head>
 <body>
 <header class="wrap">
@@ -133,6 +136,30 @@ document.querySelectorAll(".url[data-path]").forEach(el => {
     if (/^https?:$/.test(u.protocol) && !/claude|anthropic|usercontent/.test(u.host)) el.textContent = u.host + u.pathname;
   } catch(e){}
 });
+</script>
+<button type="button" id="themeBtn"></button>
+<style>#themeBtn{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:1000;width:48px;height:48px;border-radius:50%;border:1px solid var(--rule);background:var(--surface);color:var(--ink);box-shadow:var(--shadow);font-size:22px;line-height:1;cursor:pointer}
+#offlineNote{position:fixed;left:14px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:1000;padding:8px 14px;border-radius:99px;background:var(--ink);color:var(--paper);font-size:.9rem}
+body{padding-bottom:72px}
+@media print{#themeBtn,#offlineNote{display:none}}</style>
+<script>
+(function(){
+  var r=document.documentElement,b=document.getElementById("themeBtn"),mq=matchMedia("(prefers-color-scheme: dark)");
+  function dark(){return r.dataset.theme?r.dataset.theme==="dark":mq.matches}
+  function paint(){var d=dark();b.textContent=d?"\u2600\uFE0F":"\uD83C\uDF19";b.title=d?"Switch to light mode":"Switch to dark mode";b.setAttribute("aria-label",b.title)}
+  b.onclick=function(){r.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}paint()};
+  try{mq.addEventListener("change",paint)}catch(e){}
+  paint();
+})();
+</script>
+<script>
+if("serviceWorker" in navigator && location.protocol.indexOf("http")===0){
+  var first=!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js").then(function(){return navigator.serviceWorker.ready}).then(function(){
+    if(!first)return;
+    var n=document.createElement("div");n.id="offlineNote";n.setAttribute("role","status");n.textContent="Saved for offline study \u2713";document.body.appendChild(n);setTimeout(function(){n.remove()},5000);
+  }).catch(function(){});
+}
 </script>
 </body>
 </html>
