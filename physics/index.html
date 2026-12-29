@@ -700,6 +700,7 @@ body{padding-bottom:72px}
   if(matchMedia("(display-mode: standalone)").matches||navigator.standalone||!("serviceWorker" in navigator)){b.hidden=true;return}
   addEventListener("beforeinstallprompt",function(e){e.preventDefault();ask=e});
   addEventListener("appinstalled",function(){b.hidden=true;say("Installed. Open Notes from your home screen once while you still have internet.")});
+  addEventListener("scroll",function(){b.style.visibility=scrollY>150?"hidden":""},{passive:true});
   b.onclick=function(){
     if(ask){ask.prompt();ask=null;return}
     say(/iPad|iPhone|iPod/.test(navigator.userAgent)?"Tap Share, then Add to Home Screen.":"In Chrome, tap \u22EE (top right), then Add to Home screen, then Install.\nAlready installed? Open Notes from your apps.");
